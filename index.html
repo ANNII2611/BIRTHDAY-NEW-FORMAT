@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday 💖</title>
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  overflow-x:hidden;
+}
+section {
+  position:relative;
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:5vw;
+  opacity:0;
+  transform:translateX(100%) scale(0.9);
+  pointer-events:none;
+  transition: all 0.8s ease;
+  border-radius:1vw;
+  box-shadow:0 0 20px rgba(255,105,180,0.2);
+  background: linear-gradient(to bottom,#a0c4ff,#6a9cff);
+}
+section.show {
+  opacity:1;
+  transform:translateX(0) scale(1);
+  pointer-events:auto;
+}
+section.left { transform:translateX(-100%) scale(0.8) rotate(-5deg); }
+section.right { transform:translateX(100%) scale(0.8) rotate(5deg); }
+h1 {
+  font-size:7vw;
+  color:#fff;
+  text-align:center;
+  margin-bottom:2vh;
+  text-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+p {
+  font-size:4vw;
+  color:#fff;
+  max-width:90%;
+  text-align:center;
+  margin-bottom:2vh;
+  text-shadow:0 0 5px rgba(0,0,0,0.2);
+}
+.image-container img {
+  width:90%;
+  max-width:300px;
+  border-radius:20px;
+  cursor:pointer;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.image-container img:hover { transform:scale(1.05); box-shadow:0 0 30px rgba(255,105,180,0.6); }
+.caption {
+  margin-top:1vh;
+  font-size:4vw;
+  color:#ffe6f0;
+  opacity:0;
+  transition:0.5s;
+  text-align:center;
+  text-shadow:0 0 5px rgba(0,0,0,0.3);
+}
+.caption.show { opacity:1; }
+button {
+  padding:3vw 6vw;
+  font-size:5vw;
+  cursor:pointer;
+  border-radius:20px;
+  background:#ff69b4;
+  color:white;
+  border:none;
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+.music-btn { position:fixed; top:4vw; right:4vw; z-index:1000; }
+.nav-buttons { position:fixed; bottom:4vw; width:100%; display:flex; justify-content:center; gap:4vw; z-index:1000; }
+.emoji { position:fixed; font-size:6vw; animation: float 6s linear infinite; opacity:0.6; }
+@keyframes float { 0% {transform:translateY(100vh);} 100%{transform:translateY(-10vh);} }
+@media only screen and (max-width: 600px) {
+  h1 { font-size:8vw; } p { font-size:5vw; } .caption { font-size:5vw; }
+  button { font-size:6vw; padding:4vw 8vw; } .nav-buttons { gap:5vw; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<button class="music-btn" onclick="toggleMusic()">🎶 Play Music</button>
+<audio id="bg-music" loop>
+  <source src="music/tujhmeinrab-violin.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== PAGES ===== -->
+<section class="show">
+  <h1>Page 1 — Cover 💖</h1>
+  <p>Since 2006, the world learned to smile. 💖</p>
+  <div class="image-container"><img src="images/photo1.jpg" onclick="showCaption(this)"><div class="caption">The beginning ✨</div></div>
+</section>
+
+<section>
+  <h1>Page 2 — The Beginning ✨</h1>
+  <p>The world didn’t know it yet — but it was about to receive one of the most beautiful souls.</p>
+  <div class="image-container"><img src="images/photo2.jpg" onclick="showCaption(this)"><div class="caption">You changed the world 🤍</div></div>
+</section>
+
+<section>
+  <h1>Page 3 — Her First Home 👨‍👩‍👧‍👦</h1>
+  <p>Before the world knew you, your family did. 💞</p>
+  <div class="image-container"><img src="images/photo3.jpg" onclick="showCaption(this)"><div class="caption">Made of love 🤍</div></div>
+</section>
+
+<!-- Add pages 4–19 similarly with text & images -->
+
+<div class="nav-buttons">
+  <button onclick="prevPage()">⬅ Previous</button>
+  <button onclick="nextPage()">Next ➡</button>
+</div>
+
+<script>
+let current=0;
+const pages=document.querySelectorAll("section");
+
+function showPage(index){
+  pages.forEach((page,i)=>{
+    page.classList.remove("show","left","right");
+    if(i<index){ page.classList.add("left"); }
+    else if(i>index){ page.classList.add("right"); }
+  });
+  pages[index].classList.add("show");
+  animatePageEffect(index);
+  updateBackground(index);
+  triggerPageEffect(index);
+}
+
+function nextPage(){ if(current<pages.length-1){ current++; showPage(current); } }
+function prevPage(){ if(current>0){ current--; showPage(current); } }
+function showCaption(img){ img.nextElementSibling.classList.toggle("show"); }
+
+function animatePageEffect(index){
+  const page = pages[index];
+  page.style.transform="scale(0.95)";
+  setTimeout(()=>{ page.style.transform="scale(1)"; }, 200);
+}
+
+function updateBackground(index){
+  const page = pages[index];
+  if(index<10){ page.style.background = "linear-gradient(to bottom,#a0c4ff,#6a9cff)"; } 
+  else { page.style.background = "linear-gradient(to bottom,#fff0f5,#ff69b4)"; }
+}
+
+// ===== SPECIAL PAGE EFFECTS =====
+function triggerPageEffect(index){
+  if(index>=0 && index<=4) createFloatingHearts(10);
+  else if(index>=5 && index<=9) createSparkles(15);
+  else if(index>=10 && index<=14) burstConfetti();
+  else if(index>=15 && index<=18) createStars(12);
+}
+
+// ===== HEARTS =====
+function createFloatingHearts(amount){
+  for(let i=0;i<amount;i++){
+    const heart=document.createElement("div");
+    heart.classList.add("emoji");
+    heart.style.fontSize=(Math.random()*4+4)+"vw";
+    heart.innerText="💖";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000+Math.random()*2000);
+  }
+}
+
+// ===== SPARKLES =====
+function createSparkles(amount){
+  for(let i=0;i<amount;i++){
+    const sparkle=document.createElement("div");
+    sparkle.classList.add("emoji");
+    sparkle.style.fontSize=(Math.random()*5+3)+"vw";
+    sparkle.innerText="✨";
+    sparkle.style.left=Math.random()*100+"vw";
+    document.body.appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),4000+Math.random()*2000);
+  }
+}
+
+// ===== STARS =====
+function createStars(amount){
+  for(let i=0;i<amount;i++){
+    const star=document.createElement("div");
+    star.classList.add("emoji");
+    star.style.fontSize=(Math.random()*5+3)+"vw";
+    star.innerText="🌟";
+    star.style.left=Math.random()*100+"vw";
+    document.body.appendChild(star);
+    setTimeout(()=>star.remove(),4000+Math.random()*2000);
+  }
+}
+
+// ===== FLOATING EMOJIS =====
+function createEmoji(){
+  const emoji=document.createElement("div");
+  emoji.classList.add("emoji");
+  emoji.style.left=Math.random()*100+"vw";
+  emoji.innerText=["💖","✨","🌸","🤍","💞"][Math.floor(Math.random()*5)];
+  document.body.appendChild(emoji);
+  setTimeout(()=>emoji.remove(),6000);
+}
+setInterval(createEmoji,1000);
+
+// ===== MUSIC =====
+const music=document.getElementById("bg-music");
+const button=document.querySelector(".music-btn");
+function toggleMusic(){
+  if(music.paused){ music.volume=0.3; music.play(); button.innerText="⏸ Pause Music"; }
+  else{ music.pause(); button.innerText="🎶 Play Music"; }
+}
+
+// ===== CONFETTI =====
+const confettiCanvas=document.getElementById("confetti");
+const confettiCtx=confettiCanvas.getContext("2d");
+function resizeCanvas(){ confettiCanvas.width=window.innerWidth; confettiCanvas.height=window.innerHeight; }
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+class ConfettiParticle{
+  constructor(){ this.reset(); }
+  reset(){ 
+    this.x=Math.random()*confettiCanvas.width; 
+    this.y=Math.random()*-confettiCanvas.height; 
+    this.size=Math.random()*8+4; 
+    this.speed=Math.random()*3+2; 
+    this.angle=Math.random()*2*Math.PI; 
+    this.color=['#ff69b4','#ffd700','#ff4500','#00ffff','#adff2f'][Math.floor(Math.random()*5)]; 
+    this.rotationSpeed=Math.random()*0.1-0.05; 
+  }
+  update(){ 
+    this.y+=this.speed; 
+    this.angle+=this.rotationSpeed; 
+    if(this.y>confettiCanvas.height) this.reset(); 
+  }
+  draw(){ 
+    confettiCtx.save(); 
+    confettiCtx.translate(this.x,this.y); 
+    confettiCtx.rotate(this.angle); 
+    confettiCtx.fillStyle=this.color; 
+    confettiCtx.fillRect(-this.size/2,-this.size/2,this.size,this.size); 
+    confettiCtx.restore(); 
+  }
+}
+let confettiParticles=[]; 
+for(let i=0;i<150;i++) confettiParticles.push(new ConfettiParticle());
+function animateConfetti(){ 
+  confettiCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height); 
+  confettiParticles.forEach(p=>{ p.update(); p.draw(); }); 
+  requestAnimationFrame(animateConfetti); 
+}
+animateConfetti();
+function burstConfetti(){ confettiParticles.forEach(p=>p.reset()); }
+
+// Initialize
+showPage(current);
+</script>
+
+</body>
+</html>
